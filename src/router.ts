@@ -15,6 +15,18 @@ export const router = createRouter({
       meta: { title: 'nav.home' },
     },
     {
+      path: '/commands',
+      name: 'commands',
+      component: () => import('@/views/CommandsView.vue'),
+      meta: { title: 'nav.commands' },
+    },
+    {
+      path: '/command',
+      name: 'command',
+      component: () => import('@/views/CommandView.vue'),
+      meta: { title: 'nav.commands' },
+    },
+    {
       path: '/files',
       name: 'files',
       component: () => import('@/views/FilesView.vue'),
@@ -58,9 +70,9 @@ router.beforeEach((to) => {
   return false
 })
 
-export type TabRoute = 'home' | 'files' | 'settings'
+export type TabRoute = 'home' | 'commands' | 'files' | 'settings'
 
-const tabRoutes = new Set<string>(['home', 'files', 'settings'])
+const tabRoutes = new Set<string>(['home', 'commands', 'files', 'settings'])
 let lastTab: TabRoute = 'home'
 let lastBackAt = 0
 const EXIT_WINDOW_MS = 2000
@@ -116,6 +128,7 @@ export function installBackHandler() {
 }
 
 const viewPreloaders = [
+  () => import('@/views/CommandsView.vue'),
   () => import('@/views/FilesView.vue'),
   () => import('@/views/SettingsView.vue'),
   () => import('@/views/TerminalView.vue'),
@@ -131,7 +144,7 @@ export function preloadViews() {
   // xterm and the terminal view are heavy; on a phone preloading them right
   // after launch causes more jank than it saves.
   const mobile = window.matchMedia('(max-width: 860px)').matches
-  const preloaders = mobile ? viewPreloaders.slice(0, 2) : viewPreloaders
+  const preloaders = mobile ? viewPreloaders.slice(0, 3) : viewPreloaders
   window.setTimeout(() => {
     for (const load of preloaders) void load()
   }, 700)

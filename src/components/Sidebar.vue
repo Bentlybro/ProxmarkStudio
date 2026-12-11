@@ -10,6 +10,7 @@ import {
   Languages,
   Palette,
   Settings,
+  SquareTerminal,
   Terminal,
   Usb,
 } from 'lucide-vue-next'
@@ -28,6 +29,7 @@ const platform = usePlatformStore()
 
 const navItems = computed(() => [
   { name: 'home', to: '/', label: settings.t('nav.home'), icon: Home },
+  { name: 'commands', to: '/commands', label: settings.t('nav.commands'), icon: SquareTerminal },
   { name: 'files', to: '/files', label: settings.t('nav.files'), icon: FolderOpen },
   { name: 'settings', to: '/settings', label: settings.t('nav.settings'), icon: Settings },
 ])
@@ -112,7 +114,7 @@ function openRepository() {
         :to="item.to"
         replace
         class="nav__item"
-        :class="{ 'nav__item--active': route.name === item.name }"
+        :class="{ 'nav__item--active': route.name === item.name || (item.name === 'commands' && route.name === 'command') }"
       >
         <component :is="item.icon" :size="16" :stroke-width="1.8" class="nav__icon" />
         <span>{{ item.label }}</span>

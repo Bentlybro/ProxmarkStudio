@@ -321,6 +321,18 @@ ProxmarkStudio-0.1.0-android-arm64.apk
 ProxmarkStudio-0.1.0-ios-arm64.app.zip
 ```
 
+## Command reference
+
+The Commands page is built from the client's own `doc/commands.json`, pinned to
+the client commit in `src-tauri/build.rs`, and saved as `src/data/commands.json`.
+After bumping the client commit, regenerate it:
+
+```sh
+pnpm commands
+```
+
+Quick actions on that page are curated by hand in `src/data/quickActions.ts`.
+
 ## Runtime data
 
 | Data | Location |

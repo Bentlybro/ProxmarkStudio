@@ -12,6 +12,7 @@ const settings = useSettingsStore()
 const platform = usePlatformStore()
 
 const pageName = () => {
+  if (route.name === 'commands' || route.name === 'command') return settings.t('nav.commands')
   if (route.name === 'files') return settings.t('nav.files')
   if (route.name === 'settings') return settings.t('nav.settings')
   if (route.name === 'flash') return settings.t('flash.title')

@@ -22,6 +22,7 @@
     "tauri:build": "tauri build --no-bundle",
     "tauri:build:all": "tauri build",
     "icons": "tauri icon assets/app-icon.json",
+    "commands": "node scripts/build-commands.mjs",
     "test:signing": "node --test scripts/request-signing.test.mjs"
   },
   "dependencies": {

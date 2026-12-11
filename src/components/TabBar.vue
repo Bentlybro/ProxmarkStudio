@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { FolderOpen, Home, Settings } from 'lucide-vue-next'
+import { FolderOpen, Home, Settings, SquareTerminal } from 'lucide-vue-next'
 import { useSettingsStore } from '@/stores/settings'
 
 const route = useRoute()
@@ -9,6 +9,7 @@ const settings = useSettingsStore()
 
 const items = computed(() => [
   { name: 'home', to: '/', label: settings.t('nav.home'), icon: Home },
+  { name: 'commands', to: '/commands', label: settings.t('nav.commands'), icon: SquareTerminal },
   { name: 'files', to: '/files', label: settings.t('nav.files'), icon: FolderOpen },
   { name: 'settings', to: '/settings', label: settings.t('nav.settings'), icon: Settings },
 ])
@@ -23,7 +24,7 @@ const items = computed(() => [
         :to="item.to"
         replace
         class="tab"
-        :class="{ 'tab--active': route.name === item.name }"
+        :class="{ 'tab--active': route.name === item.name || (item.name === 'commands' && route.name === 'command') }"
       >
         <component :is="item.icon" :size="19" :stroke-width="1.8" class="tab__icon" />
         <span class="tab__label">{{ item.label }}</span>

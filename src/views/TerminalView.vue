@@ -20,6 +20,7 @@ import BrandMark from '@/components/BrandMark.vue'
 import { useConnectionStore } from '@/stores/connection'
 import { useSettingsStore } from '@/stores/settings'
 import { useToastStore } from '@/stores/toast'
+import { useCommandsStore } from '@/stores/commands'
 import { executeStream, sendInput } from '@/services/pm3'
 import { copyText, errorMessage } from '@/utils/format'
 
@@ -27,6 +28,7 @@ const router = useRouter()
 const connection = useConnectionStore()
 const settings = useSettingsStore()
 const toast = useToastStore()
+const commandsStore = useCommandsStore()
 
 const terminalHost = ref<HTMLDivElement | null>(null)
 const terminalPage = ref<HTMLDivElement | null>(null)
@@ -449,7 +451,7 @@ async function runCommand(command: string) {
     term.writeln(`\x1b[31m${settings.t('terminal.notConnectedBanner')}\x1b[0m`)
     return
   }
-  if (running.value) {
+  if (running.value || commandsStore.running) {
     term.writeln(`\x1b[33m${settings.t('terminal.runningBlocked')}\x1b[0m`)
     writePrompt()
     return
@@ -473,6 +475,7 @@ async function runCommand(command: string) {
   historyCount.value = history.length
   historyIndex = -1
   running.value = true
+  commandsStore.running = true
   runningBuffer = ''
   colorPending = ''
   let endedWithNewline = false
@@ -497,6 +500,7 @@ async function runCommand(command: string) {
     }
   } finally {
     running.value = false
+    commandsStore.running = false
     runningBuffer = ''
     colorPending = ''
     if (term && connection.isConnected) writePrompt()
